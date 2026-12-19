@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Remote-Relay 控制端</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Remote-Relay</strong>
+    <span id="status" class="badge">未连接</span>
+    <span class="grow"></span>
+    <button id="btn-disconnect" hidden>断开</button>
+  </header>
+
+  <!-- 连接面板 -->
+  <section id="connect-panel" class="panel">
+    <h1>连接到远程设备</h1>
+    <p class="hint">在被控端程序窗口里查看 <b>控制 ID</b> 与 <b>控制码</b>，由被控方主动告知后方可连接。</p>
+    <label>中继服务器
+      <input id="in-server" type="url" placeholder="https://your-host.com/relay/index.php" value="">
+    </label>
+    <label>控制 ID
+      <input id="in-id" type="text" autocomplete="off" placeholder="例如 abc123">
+    </label>
+    <label>控制码
+      <input id="in-password" type="password" autocomplete="off" placeholder="被控端显示的控制码">
+    </label>
+    <label class="inline"><input id="in-remember" type="checkbox" checked> 记住服务器地址</label>
+    <button id="btn-connect" class="primary">连接</button>
+    <p id="connect-msg" class="msg"></p>
+  </section>
+
+  <!-- 远程桌面 -->
+  <section id="desktop-panel" class="desktop" hidden>
+    <div class="toolbar">
+      <button id="btn-refresh">刷新画面</button>
+      <label class="inline"><input id="in-scale" type="checkbox" checked> 自适应缩放</label>
+      <button id="btn-sysinfo">系统信息</button>
+      <button id="btn-blank">黑屏</button>
+      <button id="btn-unblank">恢复显示</button>
+    </div>
+    <div class="screen-wrap">
+      <canvas id="screen" width="1280" height="720"></canvas>
+    </div>
+    <div class="io">
+      <input id="in-clip" type="text" placeholder="剪贴板内容 / 文件路径 / MAC 地址">
+      <button id="btn-clip-get">读剪贴板</button>
+      <button id="btn-clip-set">写剪贴板</button>
+      <button id="btn-file-get">取文件</button>
+      <button id="btn-file-send">发送文件</button>
+      <input id="in-file" type="file" hidden>
+    </div>
+    <button id="btn-wol">网络唤醒 (WOL)</button>
+
+    <div class="cols">
+      <div class="card">
+        <h3>远程终端</h3>
+        <pre id="term" class="term"></pre>
+        <div class="io">
+          <input id="in-cmd" type="text" placeholder="输入命令，回车执行">
+          <button id="btn-cmd">执行</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>沟通</h3>
+        <pre id="chat" class="term"></pre>
+        <div class="io">
+          <input id="in-chat" type="text" placeholder="发送消息给被控端">
+          <button id="btn-chat">发送</button>
+        </div>
+      </div>
+    </div>
+    <p id="log" class="log"></p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0e1116; color: #e6edf3;
+}
+.bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; background: #161b22; border-bottom: 1px solid #30363d;
+}
+.grow { flex: 1; }
+.badge { padding: 2px 8px; border-radius: 999px; background: #30363d; font-size: 12px; }
+.badge.on { background: #1a7f37; color: #fff; }
+button, input { font: inherit; }
+button {
+  background: #21262d; color: #e6edf3; border: 1px solid #30363d;
+  border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: #30363d; }
+button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+button.primary:hover { background: #388bfd; }
+.panel { max-width: 440px; margin: 48px auto; padding: 24px; background: #161b22;
+  border: 1px solid #30363d; border-radius: 10px; }
+.panel h1 { margin-top: 0; font-size: 20px; }
+.hint { color: #8b949e; }
+label { display: block; margin: 12px 0; }
+label input:not([type=checkbox]) { display: block; width: 100%; margin-top: 6px;
+  padding: 8px 10px; background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; }
+label.inline { display: flex; align-items: center; gap: 8px; }
+.msg { min-height: 20px; color: #f85149; }
+.desktop { padding: 12px; }
+.toolbar, .io { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.io input { flex: 1; min-width: 160px; padding: 6px 10px; background: #0d1117;
+  border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; }
+.screen-wrap { overflow: auto; background: #000; border: 1px solid #30363d; border-radius: 6px; }
+canvas { display: block; cursor: crosshair; touch-action: none; }
+.log { color: #8b949e; font-family: ui-monospace, monospace; white-space: pre-wrap; min-height: 20px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 14px; }
+.term { height: 160px; overflow: auto; background: #0d1117; border: 1px solid #30363d;
+  border-radius: 6px; padding: 8px; font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
+canvas { max-width: 100%; }

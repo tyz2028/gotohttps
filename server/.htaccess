@@ -1,0 +1,8 @@
+# 禁止目录列表
+Options -Indexes
+
+# 保护中转数据目录（若你把 .data 放在 Web 根目录下）
+RedirectMatch 404 /\.data(/|$)
+
+# 默认入口
+DirectoryIndex index.php

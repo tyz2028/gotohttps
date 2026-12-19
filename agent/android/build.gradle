@@ -1,0 +1,4 @@
+// 项目级 Gradle 配置（Android Studio / Gradle 8.x）
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

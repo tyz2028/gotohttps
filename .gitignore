@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 中继运行数据
+.data/
+server/data/
+
+# Android 构建产物
+agent/android/.gradle/
+agent/android/local.properties
+agent/android/build/
+agent/android/app/build/
+*.apk
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
