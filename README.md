@@ -45,9 +45,13 @@
    做中继，能穿透、能传数据，但延迟高于原生 TCP，不适合高帧率桌面。
 3. **显式授权模型**：被控端启动时会**显示** ID 与控制码，必须由被控方主动告知才能连接；
    连接时被控端可见活动。**不包含**静默运行、绕过杀软、注册表/服务持久化、键盘记录等滥用特性。
-4. **二进制文件**：本环境没有 Android SDK / 签名密钥 / .NET 工具链，**不在仓库内附带已编译的
-   exe/apk**。源码齐全，APK 由 GitHub Actions 自动构建并在 Artifacts 中提供；exe 用 `build.bat`
-   在 Windows 上打包。
+4. **二进制文件**：仓库只存源码；exe/apk 由 GitHub Actions 自动构建，并在 Actions 运行页的
+   Artifacts 中提供（`remote-relay-agent-exe` / `remote-relay-apk`）。本工作区 `dist/` 目录下已
+   存放本次构建产物：
+   - `dist/remote-relay-agent.exe` —— Windows 被控端（PyInstaller 单文件，保留控制台窗口以显示 ID/控制码）
+   - `dist/remote-relay-controller.apk` —— Android 主控端（WebView 壳，debug 签名，运行时填写主控端地址）
+
+   > APK 使用 debug 签名，仅用于测试/自签名分发；正式发布请用自己的 keystore 重新签名。
 
 ## 快速开始
 
