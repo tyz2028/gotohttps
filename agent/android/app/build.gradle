@@ -28,6 +28,7 @@ android {
     }
 }
 
+// MainActivity 继承系统 android.app.Activity，不依赖任何外部库，
+// 因此无需引入 AndroidX/AppCompat，避免 Kotlin 重复类与额外下载。
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.7.0'
 }
