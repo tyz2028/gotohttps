@@ -35,8 +35,11 @@ def main():
         with open(local_path, 'rb') as f:
             ftp.storbinary('STOR ' + remote_name, f)
         print('uploaded', local_rel, '->', remote_root + '/' + remote_name)
-    print('--- remote listing ---')
-    ftp.retrlines('LIST')
+    try:
+        print('--- remote listing ---')
+        ftp.retrlines('LIST')
+    except Exception:
+        pass
     ftp.quit()
 
 
