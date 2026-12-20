@@ -19,3 +19,16 @@
 - 该 APK 是 **主控端**（控制别人）。安卓作为 **被控端** 需要 `AccessibilityService` 来注入点击/按键，
   属于另一套实现，且 Google Play 对无障碍服务有严格审核；本项目暂不包含，避免被滥用。
 - 控制端所有功能（画面、鼠标、键盘、文件、剪贴板）都复用同一套 Web 页面，无需重复开发。
+
+
+## 安卓被控端（`agent/` 模块）
+
+`agent/android/agent/` 是安卓被控端，协议与 Windows 被控端一致：
+
+- 默认中继地址已设为 `https://yc.angid.eu.org/index.php`
+- MediaProjection 截屏推流（需在应用内点“授予截屏权限”）
+- 无障碍服务用于派发触摸/滑动
+- 集成 Shizuku（ADB 级权限）：支持按键/文本输入、远程终端、黑屏/唤醒、Shizuku 截屏兜底
+- 支持文件传输、剪贴板、系统信息、聊天、WOL 等指令
+
+构建：`./gradlew :agent:assembleRelease`，产物在 `agent/build/outputs/apk/release/`。

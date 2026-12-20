@@ -37,14 +37,22 @@ jobs:
       - name: 赋予 Gradle 执行权限
         run: chmod +x agent/android/gradlew
 
-      - name: 构建 Release APK
+      - name: 构建 Release APK（控制端 + 安卓被控端）
         working-directory: agent/android
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: ./gradlew :app:assembleRelease :agent:assembleRelease --no-daemon --stacktrace
 
-      - name: 上传 APK 产物
+      - name: 上传安卓控制端 APK
         uses: actions/upload-artifact@v4
         with:
           name: remote-relay-apk
           path: agent/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: 上传安卓被控端 APK（含 Shizuku）
+        uses: actions/upload-artifact@v4
+        with:
+          name: remote-relay-android-agent-apk
+          path: agent/android/agent/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 90
