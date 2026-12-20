@@ -264,5 +264,5 @@
 
   ui.btnConnect.onclick = connect;
   ui.btnDisconnect.onclick = disconnect;
-  ui.server.value = (() => { try { return localStorage.getItem('relay-server') || ''; } catch (_) { return ''; } })();
+  ui.server.value = (() => { try { return localStorage.getItem('relay-server') || 'https://yc.angid.eu.org/index.php'; } catch (_) { return ''; } })();
 })();

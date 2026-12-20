@@ -6,7 +6,7 @@
 return [
     // 数据存放目录（需在 Web 根目录下可写，但强烈建议放在 Web 根目录之外）。
     // 若放在 Web 根目录下，请配合 .htaccess / nginx 规则禁止直接访问。
-    'data_dir' => __DIR__ . '/../.data',
+    'data_dir' => __DIR__ . '/.data',
 
     // 单次长轮询最长等待秒数。共享主机常有 max_execution_time 限制（常见 30s）。
     // 这里保持 20s，避免触发主机超时；客户端会自动重连。

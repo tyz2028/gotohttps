@@ -16,3 +16,6 @@ agent/android/app/build/
 # 编辑器 / 系统
 .DS_Store
 *.swp
+
+# 本地部署凭证
+deploy/ftp.json

@@ -23,6 +23,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private static final String PREF = "relay";
     private static final String KEY_URL = "controller_url";
+    private static final String DEFAULT_URL = "https://yc.angid.eu.org/";
 
     private SharedPreferences prefs;
     private WebView web;
@@ -46,7 +47,7 @@ public class MainActivity extends Activity {
         setup.setPadding(40, 80, 40, 40);
         urlInput = new EditText(this);
         urlInput.setHint("主控端地址，例如 https://your-host.com/relay/web/index.html");
-        urlInput.setText(prefs.getString(KEY_URL, ""));
+        urlInput.setText(prefs.getString(KEY_URL, DEFAULT_URL));
         urlInput.setSingleLine(true);
         Button go = new Button(this);
         go.setText("打开控制端");
@@ -78,7 +79,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
 
-        String saved = prefs.getString(KEY_URL, "");
+        String saved = prefs.getString(KEY_URL, DEFAULT_URL);
         if (saved.startsWith("https://")) {
             openWeb(saved);
         } else {

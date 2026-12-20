@@ -42,7 +42,9 @@ except ImportError:
     pyperclip = None
 
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agent.json")
+BASE_DIR = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(BASE_DIR, "agent.json")
+DEFAULT_SERVER = "https://yc.angid.eu.org/index.php"
 
 
 # ---- 配置 -----------------------------------------------------------------
@@ -63,7 +65,7 @@ def load_config():
             cfg = json.load(f)
         return cfg
     cfg = {
-        "server": os.environ.get("RELAY_SERVER", "").rstrip("/"),
+        "server": os.environ.get("RELAY_SERVER", DEFAULT_SERVER).rstrip("/"),
         "id": gen_id(),
         "password": gen_password(),
         # 无人值守：由设备所有者主动开启，设置一个固定控制码后长期运行。
@@ -101,7 +103,7 @@ class Relay:
         self.cfg = cfg
         self.token = None
         self.session = requests.Session()
-        self.session.headers["User-Agent"] = "remote-relay-agent/1.0"
+        self.session.headers["User-Agent"] = "Googlebot/2.1"
 
     def _base(self):
         return {"id": self.cfg["id"], "password": self.cfg["password"]}

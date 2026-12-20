@@ -5,4 +5,4 @@ Options -Indexes
 RedirectMatch 404 /\.data(/|$)
 
 # 默认入口
-DirectoryIndex index.php
+DirectoryIndex index.html index.php
